@@ -19,7 +19,7 @@
 2. Dê dois cliques no `build.bat`.
    - Ele cria um `.venv` (ou reaproveita o que já existe) e instala as bibliotecas. É a única etapa que usa internet.
    - Leva de 1 a 3 minutos.
-3. O programa sai em `dist\JuntarPDFs.exe` (cerca de 55 MB). Mande só ele e o `LEIA-ME.txt`.
+3. O programa sai em `dist\JuntarPDFs.exe` (cerca de 44 MB). Mande só ele e o `LEIA-ME.txt`.
 
 ## Rodar sem gerar o .exe (para testar alterações)
 
@@ -29,6 +29,12 @@ python -m venv .venv
 pip install -r requirements.txt
 python app.py
 ```
+
+## Publicar uma versão nova
+
+1. Atualize `VERSAO` no `app.py` e faça o commit na `main`.
+2. No GitHub: **Releases → Draft a new release**, crie a tag (ex.: `v2.1.0`) e clique em **Publish release**.
+3. O GitHub Actions gera o `JuntarPDFs.exe` e anexa na Release, com o SHA-256 na descrição.
 
 ## Ajustes comuns
 
