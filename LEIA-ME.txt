@@ -1,0 +1,55 @@
+JUNTAR PDFs 2.0
+===============
+
+Junta vários PDFs em um só e reduz o tamanho do arquivo final.
+Tudo acontece no seu computador: nenhum arquivo é enviado para a internet.
+
+
+COMO USAR
+---------
+O programa vai em 3 etapas, mostradas na barra da esquerda.
+
+1. ARQUIVOS
+   - Arraste os PDFs (ou uma pasta inteira) para a área tracejada,
+     ou clique em "procure no computador".
+   - Para mudar a ordem, clique num arquivo e arraste para cima ou para baixo.
+   - Para tirar um arquivo da lista, clique no X.
+   - Clique em "Continuar".
+
+2. OPÇÕES
+   - Tamanho máximo: escolha 2, 5 ou 10 MB (ou "Outro"). O programa só
+     diminui a qualidade das imagens o necessário para caber.
+   - Apagar informações ocultas: remove autor, programa usado e datas
+     que ficam escondidos dentro do PDF.
+   - Proteger com senha: o PDF final só abre com a senha.
+     ATENÇÃO: guarde a senha. Sem ela não tem como abrir o arquivo.
+   - Clique em "Juntar e salvar" e escolha onde guardar o PDF.
+
+3. PRONTO
+   - Abra o PDF e confira se está tudo legível.
+   - "Juntar outros" começa de novo.
+
+Com um arquivo só na lista, o programa apenas reduz o tamanho dele.
+O botão de sol/lua no canto de cima troca entre tema claro e escuro.
+
+
+NA PRIMEIRA VEZ QUE ABRIR
+-------------------------
+O Windows pode mostrar "O Windows protegeu o computador".
+Isso acontece com programas que não são de uma empresa grande e não
+significa que tenha vírus. Clique em "Mais informações" e depois em
+"Executar assim mesmo". Só aparece na primeira vez.
+
+
+DÚVIDAS COMUNS
+--------------
+- Ficou acima do limite: acontece quando há muitas páginas escaneadas.
+  Aumente o limite ou divida em dois PDFs.
+- PDF com senha: o programa não aceita arquivos protegidos.
+  Tire a senha do arquivo original antes.
+- Os arquivos originais nunca são alterados. O programa só cria o PDF novo.
+
+
+Gratuito. Feito por Fábio Medina - fabiomedina.com.br
+Usa a biblioteca PyMuPDF (licença AGPL; o código-fonte acompanha o
+programa) e a fonte Inter (licença SIL Open Font License).
