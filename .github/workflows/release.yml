@@ -1,9 +1,12 @@
 name: Gerar o .exe
 
-# Roda quando uma tag de versão é enviada (ex.: v2.0.0) e publica a Release
-# com o JuntarPDFs.exe. Também pode ser disparado à mão na aba Actions
-# (nesse caso o .exe fica só como artefato, sem Release).
+# Gera o JuntarPDFs.exe e anexa na Release quando:
+#  - uma Release é publicada pela página do GitHub (Releases > Draft a new release), ou
+#  - uma tag de versão é enviada (ex.: v2.0.0).
+# Também pode ser disparado à mão na aba Actions: aí o .exe fica só como artefato.
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
