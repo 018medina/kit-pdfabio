@@ -1,6 +1,6 @@
 name: Gerar o .exe
 
-# Gera o JuntarPDFs.exe e anexa na Release quando uma Release é publicada
+# Gera o KitPDFabio.exe e anexa na Release quando uma Release é publicada
 # pela página do GitHub (Releases > Draft a new release, com uma tag nova vX.Y.Z).
 # Também pode ser disparado à mão na aba Actions: aí o .exe fica só como artefato.
 # (Não há gatilho de push de tag: publicar a Release já cria a tag, e os dois
@@ -32,7 +32,7 @@ jobs:
       - name: Gerar o executável
         run: >
           pyinstaller --noconfirm --clean --onefile --windowed
-          --name JuntarPDFs
+          --name KitPDFabio
           --icon assets\icone.ico
           --add-data "assets;assets"
           --collect-all customtkinter
@@ -43,29 +43,31 @@ jobs:
       - name: Calcular SHA-256
         shell: pwsh
         run: |
-          $hash = (Get-FileHash dist\JuntarPDFs.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  JuntarPDFs.exe" | Out-File -Encoding ascii dist\JuntarPDFs.exe.sha256
+          $hash = (Get-FileHash dist\KitPDFabio.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  KitPDFabio.exe" | Out-File -Encoding ascii dist\KitPDFabio.exe.sha256
           "SHA256=$hash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       - name: Guardar o .exe como artefato
         uses: actions/upload-artifact@v4
         with:
-          name: JuntarPDFs
+          name: KitPDFabio
           path: |
-            dist/JuntarPDFs.exe
-            dist/JuntarPDFs.exe.sha256
+            dist/KitPDFabio.exe
+            dist/KitPDFabio.exe.sha256
 
       - name: Publicar a Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Juntar PDFs ${{ github.ref_name }}
+          name: Kit PDFábio ${{ github.ref_name }}
           files: |
-            dist/JuntarPDFs.exe
-            dist/JuntarPDFs.exe.sha256
+            dist/KitPDFabio.exe
+            dist/KitPDFabio.exe.sha256
             LEIA-ME.txt
           body: |
-            **Baixe o `JuntarPDFs.exe` abaixo.** Não precisa instalar nada: é só abrir.
+            **Baixe o `KitPDFabio.exe` abaixo.** Não precisa instalar nada: é só abrir.
+
+            Ferramentas: Juntar e reduzir PDFs, Imagem → PDF e PDF → Imagem.
 
             - Windows 10 e 11 (64 bits)
             - 100% offline: o programa bloqueia qualquer conexão de rede

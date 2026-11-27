@@ -63,3 +63,8 @@ SEMI = "Inter SemiBold"
 def fonte(tamanho: int, peso: str = "regular") -> ctk.CTkFont:
     familia = {"regular": REGULAR, "media": MEDIA, "semi": SEMI, "negrito": REGULAR}[peso]
     return ctk.CTkFont(family=familia, size=tamanho, weight="bold" if peso == "negrito" else "normal")
+
+NOVO_FUNDO = ("#E3F4EC", "#123227")
+MENU_ATIVO = ("#EEF6F2", "#1A2029")
+PDF_SELO_FUNDO = "#FDECEC"
+PDF_SELO_TEXTO = "#C0392B"

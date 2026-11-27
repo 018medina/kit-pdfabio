@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
-echo  === Gerando o JuntarPDFs.exe ===
+echo  === Gerando o KitPDFabio.exe ===
 echo.
 
 where python >nul 2>nul
@@ -23,7 +23,7 @@ if errorlevel 1 goto erro
 
 echo [3/3] Gerando o executavel - leva 1 a 3 minutos...
 pyinstaller --noconfirm --clean --onefile --windowed ^
-    --name JuntarPDFs ^
+    --name KitPDFabio ^
     --icon assets\icone.ico ^
     --add-data "assets;assets" ^
     --collect-all customtkinter ^
@@ -33,7 +33,7 @@ pyinstaller --noconfirm --clean --onefile --windowed ^
 if errorlevel 1 goto erro
 
 echo.
-echo  Pronto! O programa esta em: dist\JuntarPDFs.exe
+echo  Pronto! O programa esta em: dist\KitPDFabio.exe
 echo  Esse e o unico arquivo que voce precisa mandar.
 echo.
 explorer dist

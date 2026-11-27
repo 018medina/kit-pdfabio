@@ -64,7 +64,64 @@ def main():
         else:
             raise AssertionError("deveria impedir sobrescrever um arquivo da lista")
 
-    print(f"OK: {core.formatar_tamanho(r.tamanho_original)} -> {core.formatar_tamanho(r.tamanho_final)}")
+    print(f"OK juntar: {core.formatar_tamanho(r.tamanho_original)} -> {core.formatar_tamanho(r.tamanho_final)}")
+    testar_imagens_para_pdf()
+    testar_pdf_para_imagens()
+    testar_intervalos()
+
+
+def testar_imagens_para_pdf():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        # foto "deitada" com marcação EXIF de rotação (como as de celular)
+        foto = Image.effect_noise((1200, 800), 50).convert("RGB")
+        exif = Image.Exif()
+        exif[0x0112] = 6  # girar 90°
+        foto.save(tmp / "foto.jpg", "JPEG", quality=90, exif=exif)
+        # print com transparência
+        Image.new("RGBA", (800, 600), (0, 128, 0, 120)).save(tmp / "print.png")
+        r = core.imagens_para_pdf([tmp / "foto.jpg", tmp / "print.png"], tmp / "imgs.pdf", pagina="a4", limite_mb=1)
+        assert r.paginas == 2 and r.atingiu_limite, r
+        with pymupdf.open(tmp / "imgs.pdf") as doc:
+            p1, p2 = doc[0].rect, doc[1].rect
+            assert p1.height > p1.width, "a foto com EXIF deveria virar página em pé"
+            assert p2.width > p2.height, "o print deitado deveria virar página deitada"
+        r2 = core.imagens_para_pdf([tmp / "print.png"], tmp / "img2.pdf", pagina="imagem")
+        with pymupdf.open(tmp / "img2.pdf") as doc:
+            assert abs(doc[0].rect.width / doc[0].rect.height - 800 / 600) < 0.01
+    print("OK imagens -> PDF")
+
+
+def testar_pdf_para_imagens():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        criar_pdf(tmp / "doc.pdf", 3)
+        saida = tmp / "saida"
+        saida.mkdir()
+        r = core.pdf_para_imagens(tmp / "doc.pdf", saida, [0, 2], formato="png", dpi=72)
+        nomes = sorted(p.name for p in r.arquivos)
+        assert nomes == ["doc_p01.png", "doc_p03.png"], nomes
+        r = core.pdf_para_imagens(tmp / "doc.pdf", saida, [0], formato="jpg", dpi=72)
+        assert r.arquivos[0].name == "doc_p01.jpg"
+        r = core.pdf_para_imagens(tmp / "doc.pdf", saida, [0], formato="png", dpi=72)
+        assert r.arquivos[0].name == "doc_p01 (2).png", "não pode sobrescrever"
+        with core.abrir_pdf(tmp / "doc.pdf") as doc:
+            assert core.miniatura(doc, 0, 100).width == 100
+    print("OK PDF -> imagens")
+
+
+def testar_intervalos():
+    assert core.ler_intervalo("1-3, 5", 6) == [0, 1, 2, 4]
+    assert core.ler_intervalo("5-3", 6) == [2, 3, 4]
+    assert core.escrever_intervalo([0, 1, 2, 4]) == "1-3, 5"
+    for ruim in ("0", "7", "a", ""):
+        try:
+            core.ler_intervalo(ruim, 6)
+        except core.ErroPDF:
+            pass
+        else:
+            raise AssertionError(f"deveria recusar {ruim!r}")
+    print("OK intervalos")
 
 
 if __name__ == "__main__":

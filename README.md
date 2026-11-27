@@ -1,48 +1,49 @@
-# Juntar PDFs
+# Kit PDFábio
 
-Junte vários PDFs em um só e reduza o tamanho do arquivo **sem enviar nada para a internet**.
+Ferramentas de PDF que **não usam internet**: juntar e reduzir PDFs, transformar imagens em PDF e PDF em imagens.
 
 Feito para documentos sigilosos: contratos, documentos pessoais, extratos, laudos. Tudo acontece no seu computador.
 
 <p align="center">
-  <img src="docs/claro-arquivos.webp" alt="Tela inicial do Juntar PDFs, com a lista de arquivos" width="720">
+  <img src="docs/inicio-claro.webp" alt="Tela inicial do Kit PDFábio com as ferramentas" width="720">
 </p>
 
-**[⬇ Baixar para Windows](https://github.com/018medina/juntar-pdfs/releases/latest/download/JuntarPDFs.exe)** · Gratuito · Windows 10 e 11 · Não precisa instalar
+**[⬇ Baixar para Windows](https://github.com/018medina/kit-pdfabio/releases/latest/download/KitPDFabio.exe)** · Gratuito · Windows 10 e 11 · Não precisa instalar
 
-Página do projeto: [fabiomedina.com.br/juntar-pdfs.html](https://www.fabiomedina.com.br/juntar-pdfs.html)
+Página do projeto: [fabiomedina.com.br/kit-pdfabio.html](https://www.fabiomedina.com.br/kit-pdfabio.html)
+
+## Ferramentas
+
+| | |
+|---|---|
+| **Juntar e reduzir** | Une vários PDFs em um só, na ordem que você definir, e reduz o arquivo até caber no limite (2, 5, 10 MB ou outro valor). Com um arquivo só, funciona como compressor. |
+| **Imagem → PDF** | Fotos e prints de documentos viram um PDF, uma imagem por página. Corrige sozinho fotos de celular que viriam "deitadas". Página em A4 ou no formato da própria imagem. |
+| **PDF → Imagem** | Cada página escolhida vira uma imagem PNG ou JPG, em 150 dpi (tela) ou 300 dpi (impressão). Dá para escolher as páginas clicando nas miniaturas ou digitando, por exemplo, `1-3, 5`. |
+| *Em breve* | Separar páginas e girar páginas. |
+
+Nas ferramentas que geram PDF também dá para colocar **senha** (criptografia AES-256) e **apagar informações ocultas** (autor, programa usado, datas).
+
+<p align="center">
+  <img src="docs/pdf-imagem-claro.webp" alt="PDF → Imagem: miniaturas das páginas e opções de formato e qualidade" width="49%">
+  <img src="docs/imagem-pdf-escuro.webp" alt="Imagem → PDF no tema escuro: tamanho da página, tamanho máximo e senha" width="49%">
+</p>
 
 ## Por que offline?
 
-Os sites de "juntar PDF" recebem os seus arquivos nos servidores deles. Para um documento sigiloso, esse é justamente o problema.
+Os sites de "juntar PDF" e "converter PDF" recebem os seus arquivos nos servidores deles. Para um documento sigiloso, esse é justamente o problema.
 
-O Juntar PDFs não envia nada para lugar nenhum, e você não precisa acreditar só na palavra do autor:
+O Kit PDFábio não envia nada para lugar nenhum, e você não precisa acreditar só na palavra do autor:
 
 - **O código é aberto.** Está todo aqui, para quem quiser conferir.
 - **A rede é bloqueada dentro do próprio programa.** Ao abrir, ele desativa as funções de conexão do Python ([`rede.py`](rede.py)). Mesmo que alguma biblioteca tentasse se conectar, não conseguiria.
-- **Não ficam rastros.** O processamento é todo em memória. O único arquivo criado é o PDF final, no lugar que você escolher. Os originais nunca são alterados.
+- **Não ficam rastros.** O processamento é em memória. Só são criados os arquivos finais, onde você escolher. Os originais nunca são alterados, e nenhuma imagem é sobrescrita.
 - **O .exe é gerado pelo GitHub Actions** a partir deste código ([`release.yml`](.github/workflows/release.yml)), e cada versão traz o SHA-256 do arquivo.
-
-## O que ele faz
-
-- Junta quantos PDFs você quiser, na ordem que você definir (é só arrastar).
-- Reduz o arquivo até caber no limite escolhido (2, 5, 10 MB ou outro valor), diminuindo a qualidade das imagens **só o necessário**.
-- Apaga informações ocultas (autor, programa usado, datas).
-- Protege o PDF final com senha (criptografia AES-256).
-- Com um arquivo só, funciona como compressor de PDF.
-- Tema claro e escuro.
-
-<p align="center">
-  <img src="docs/claro-opcoes.webp" alt="Tela de opções: tamanho máximo, apagar informações ocultas e senha" width="49%">
-  <img src="docs/escuro-sucesso.webp" alt="Tela de sucesso no tema escuro, mostrando 26,1 MB reduzidos para 4,4 MB" width="49%">
-</p>
 
 ## Como usar
 
-1. Baixe o `JuntarPDFs.exe` e abra (não precisa instalar).
-2. Arraste os PDFs para a janela e arrume a ordem.
-3. Escolha o tamanho máximo e as opções.
-4. Clique em **Juntar e salvar** e escolha onde guardar.
+1. Baixe o `KitPDFabio.exe` e abra (não precisa instalar).
+2. Escolha a ferramenta na tela inicial, ou simplesmente solte os arquivos na janela: PDFs abrem o Juntar, imagens abrem o Imagem → PDF.
+3. Siga as etapas e escolha onde salvar.
 
 Na primeira vez, o Windows pode mostrar **"O Windows protegeu o computador"**. Isso acontece com programas que não têm uma assinatura digital paga e não significa que tenha vírus. Clique em **Mais informações → Executar assim mesmo**.
 
@@ -65,15 +66,17 @@ Para gerar o `.exe` na sua máquina, rode o `build.bat`. Mais detalhes em [COMO_
 
 | Arquivo | O que é |
 |---|---|
-| `app.py` | Interface (CustomTkinter) |
-| `core.py` | Juntar, reduzir, apagar metadados e colocar senha (PyMuPDF) |
+| `app.py` | Interface (CustomTkinter): tela inicial, menu e as ferramentas |
+| `core.py` | Juntar, reduzir, converter imagens e páginas, senha e metadados (PyMuPDF + Pillow) |
 | `rede.py` | Bloqueio de rede |
 | `tema.py` / `icones.py` | Cores, fontes e ícones |
-| `tests/teste_core.py` | Teste do núcleo, roda antes de cada versão |
+| `tests/teste_core.py` | Testes do núcleo, rodam antes de cada versão |
 
 ## Licença
 
 [GNU AGPL v3](LICENSE). O programa usa a biblioteca [PyMuPDF](https://github.com/pymupdf/PyMuPDF), que também é AGPL. A fonte [Inter](https://github.com/rsms/inter) é distribuída sob a SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
+
+> Até a versão 2.0 este programa se chamava **Juntar PDFs**.
 
 ---
 

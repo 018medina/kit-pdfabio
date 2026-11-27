@@ -93,6 +93,37 @@ def _desenhar(nome: str, cor: str, tamanho: int, traco: float) -> Image.Image:
     elif nome == "arquivo":
         linha((6, 3), (14, 3), (19, 8), (19, 21), (6, 21), (6, 3))
         linha((14, 3), (14, 8), (19, 8))
+    elif nome == "arquivos":
+        linha((8, 3), (14, 3), (18, 7), (18, 15), (8, 15), (8, 3))
+        linha((4, 7), (4, 21), (15, 21))
+    elif nome == "img_pdf":
+        d.rounded_rectangle((*p(3, 4), *p(16, 15)), radius=2 * k, outline=cor, width=w)
+        circulo(7.5, 8.5, 1.3, preencher=True)
+        linha((3.5, 13.5), (7, 10.5), (11, 13.5))
+        linha((19, 9), (19, 21), (8, 21))
+    elif nome == "pdf_img":
+        linha((6, 13), (6, 3), (13, 3), (17, 7), (17, 10))
+        d.rounded_rectangle((*p(8, 12), *p(21, 21)), radius=2 * k, outline=cor, width=w)
+        circulo(12, 15.5, 1.2, preencher=True)
+        linha((8.5, 20), (12, 17.5), (15, 19.5), (17, 18), (20.5, 20))
+    elif nome == "tesoura":
+        circulo(6, 6, 3)
+        circulo(6, 18, 3)
+        linha((20, 4), (8.2, 15.8))
+        linha((14.5, 14.5), (20, 20))
+        linha((8.2, 8.2), (12, 12))
+    elif nome == "girar":
+        d.arc((*p(4, 4), *p(20, 20)), 0, 300, fill=cor, width=w)
+        linha((20, 4), (20, 11), (13, 11))
+    elif nome == "lampada":
+        linha((9, 18), (15, 18))
+        linha((10, 21), (14, 21))
+        d.arc((*p(6, 3), *p(18, 15)), 140, 400, fill=cor, width=w)
+        linha((8, 13.5), (9.5, 16), (9.5, 18))
+        linha((16, 13.5), (14.5, 16), (14.5, 18))
+    elif nome == "casa":
+        linha((3, 11), (12, 3.5), (21, 11))
+        linha((5.5, 9.5), (5.5, 20), (18.5, 20), (18.5, 9.5))
     elif nome == "alerta":
         linha((12, 3), (22, 20), (2, 20), (12, 3))
         linha((12, 9.5), (12, 14))
